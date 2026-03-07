@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GTO / Exploit Trainer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>GTO + 剥削策略模拟练习器</h1>
+      <p>参考 GTO Wizard 训练模式：配置场景、抽取手牌、做决策、看 EV 与频率反馈。</p>
+    </header>
+
+    <main class="layout">
+      <section class="panel config-panel">
+        <h2>训练配置</h2>
+        <div class="grid">
+          <label>
+            人数
+            <select id="playerCount"></select>
+          </label>
+          <label>
+            Hero 位置
+            <select id="heroPosition"></select>
+          </label>
+          <label>
+            对手泄漏类型
+            <select id="villainLeak">
+              <option value="balanced">平衡（接近 GTO）</option>
+              <option value="foldTooMuch">过度弃牌</option>
+              <option value="callTooMuch">过度跟注</option>
+              <option value="overBluff">过度诈唬</option>
+            </select>
+          </label>
+          <label>
+            剥削强度 <span id="exploitLabel">40%</span>
+            <input id="exploitFactor" type="range" min="0" max="100" value="40" />
+          </label>
+        </div>
+
+        <h3>位置手牌范围（示例: AA,KK,QQ,AKs,AQo,76s）</h3>
+        <div id="rangeEditor" class="range-editor"></div>
+        <div class="actions-row">
+          <button id="loadDefaultRanges">加载默认范围</button>
+          <button id="startSession">开始/刷新练习</button>
+        </div>
+      </section>
+
+      <section class="panel trainer-panel">
+        <h2>当前题目</h2>
+        <div id="spotSummary" class="spot-summary">点击“开始/刷新练习”生成题目。</div>
+
+        <div class="decision-box">
+          <h3>你的动作</h3>
+          <div class="action-buttons">
+            <button data-action="fold">Fold</button>
+            <button data-action="call">Call</button>
+            <button data-action="raise">Raise</button>
+          </div>
+        </div>
+
+        <div id="feedback" class="feedback muted">等待你的选择...</div>
+      </section>
+
+      <section class="panel insight-panel">
+        <h2>策略分析</h2>
+        <div id="gtoMix" class="mix-box"></div>
+        <div id="exploitMix" class="mix-box"></div>
+        <div id="sessionStats" class="stats-box"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>说明：该版本是可扩展的训练原型，后续可接入真实求解器、节点锁定、数据库与可视化树。</small>
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>
